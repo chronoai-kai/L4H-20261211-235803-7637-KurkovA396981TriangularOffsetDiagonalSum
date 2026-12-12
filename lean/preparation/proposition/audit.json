@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zeroth triangular number is zero. The right triangular index is at least one and its value exceeds the second shift.",
+      "clause": "triangular-numbers",
+      "conclusion": "Lean uses triangular numbers at the precise indices specified on both sides of Conjecture Four.",
+      "definitions": "The product of consecutive naturals is even, so its natural quotient by two gives the exact triangular number.",
+      "dependencies": "OEIS A396981 links A000217 twice in the conjecture and the link title specifies the triangular formula.",
+      "hypotheses": "Every triangular index in the conjecture is a sum of naturals, with a further successor on the right.",
+      "nonvacuity": "This formula gives a triangular number at every admissible index and adds no restriction on the three parameters.",
+      "quantifiers": "The function is defined on every natural index, including zero, exactly as in the linked triangular sequence.",
+      "scope_and_credit": "The definition is the standard triangular sequence used by Kurkov in the fourth conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At column one the block is one. Lean totalizes the block at zero, where the column boundary rule applies.",
+      "clause": "block-index",
+      "conclusion": "The integer implementation of the block index gives the same column decrement and coefficient as the source recurrence.",
+      "definitions": "The source floor is the floor of half of the square root of eight times the column plus one half. Flooring the square root before adding one and taking the integer quotient by two gives the same floor.",
+      "dependencies": "The A002024 link in the heading gives the floor definition and the saved Python listing uses the same integer square root as Lean.",
+      "hypotheses": "The positive column hypothesis ensures a positive block number. The block number is at most the column because the square root of eight times the column is strictly less than twice the column plus one.",
+      "nonvacuity": "A positive block no larger than the column gives an in-range strictly smaller column in each leftward recursive call.",
+      "quantifiers": "The source block index is used at every positive column, and the Lean recurrence uses it only at such columns.",
+      "scope_and_credit": "The block index is part of the source array definition and applies to the fourth conjecture through that array.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The corner entry is one. The source writes zero to the power zero at that corner and separately assigns the entire zeroth row to one.",
+      "clause": "row-zero",
+      "conclusion": "The first conjunct of the array predicate gives value one at every entry in row zero.",
+      "definitions": "The array predicate takes a function from two natural indices to the natural numbers, with the row first.",
+      "dependencies": "The entry heading gives the all-ones row and the examples and Python listing confirm its priority at the corner.",
+      "hypotheses": "Row zero is the sole restriction for this boundary rule. The column is an arbitrary natural number.",
+      "nonvacuity": "These entries are specified directly, so recursion stops for every input with row zero.",
+      "quantifiers": "The row-zero boundary holds for every natural column, including column zero.",
+      "scope_and_credit": "This row boundary belongs to the common source array definition used by Kurkov.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first positive row has a zero in the zeroth column, while the origin belongs to the all-ones row.",
+      "clause": "column-zero",
+      "conclusion": "The second conjunct of the array predicate gives zero at column zero in every positive row.",
+      "definitions": "The zeroth column is the second argument of the curried Lean array set to zero.",
+      "dependencies": "The entry heading writes zero to the power of the row index, and the example and source program agree for all positive rows.",
+      "hypotheses": "The hypothesis of a positive row preserves the value one at the intersection of the two boundary rules.",
+      "nonvacuity": "For positive rows the column-zero values are directly specified and provide a base for leftward recursion.",
+      "quantifiers": "Every natural row strictly above zero is subject to the zero-column rule.",
+      "scope_and_credit": "This is the column-zero part of the array defined in the entry authored by Mikhail Kurkov.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest positive column moves left to zero. The smallest positive row refers back to row zero in the second term.",
+      "clause": "positive-recurrence",
+      "conclusion": "Lean sums the leftward term and the previous-row term multiplied by the row plus the block less one, as written in the source.",
+      "definitions": "The first recursive term keeps the row and subtracts the block from the column. The second drops the row and keeps the column.",
+      "dependencies": "This clause uses the positive-index block function of A002024 together with natural addition, multiplication and subtraction.",
+      "hypotheses": "Positive row and block make the coefficient nonnegative. The block is at most the column, so both index differences have their ordinary values.",
+      "nonvacuity": "The sum of row and column strictly decreases at each recursive call, giving existence and uniqueness with the two boundary rules.",
+      "quantifiers": "The recurrence is required at every pair of positive natural row and column indices.",
+      "scope_and_credit": "The recurrence is Kurkov’s source definition shared by the separately numbered conjectures.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-ones row covers the corner, and the positive-row zero column provides the other boundary without any overlap.",
+      "clause": "array-existence",
+      "conclusion": "The first conjunct makes explicit the existence implicit in the source’s definition of an array.",
+      "definitions": "The existential witness is required to satisfy the two boundary equations and the positive-index recurrence.",
+      "dependencies": "The witness uses only the defining equations and positivity and the upper bound of the block index on positive columns.",
+      "hypotheses": "At a positive pair the leftward and previous-row indices are both admissible and strictly decrease the sum of the indices.",
+      "nonvacuity": "Induction on the sum of the indices gives a lawful array and also determines each value uniquely from the defining rules.",
+      "quantifiers": "The existential clause asks for at least one array of natural values on all pairs of naturals.",
+      "scope_and_credit": "The existence conjunct records the array defined in the entry and is independent of whether Conjecture Four holds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At row zero the sum has one term. At the two endpoints the rows are the starting row and row zero. Both shifts may independently be zero.",
+      "clause": "inclusive-diagonal-sum",
+      "conclusion": "The displayed sum equals the array entry in the starting row at the triangular number indexed by the successor of the sum of the shifts, less the second shift.",
+      "definitions": "Each summand uses the starting row less the running index and adds the first shift to the triangular number indexed by both shifts plus the running index.",
+      "dependencies": "The sum uses Finset.range of the successor of the starting row. Triangular numbers are at least their indices, so the right-hand column subtraction preserves the ordinary difference.",
+      "hypotheses": "The only array hypothesis is the predicate built from the source equations. The row difference is nonnegative throughout the finite sum.",
+      "nonvacuity": "The preceding conjunct ensures there is a lawful array, and the equality ranges over every lawful array for all natural triples.",
+      "quantifiers": "For every lawful array the three natural indices are independent and unrestricted. The finite range includes zero and the starting row index.",
+      "scope_and_credit": "The equality is the complete fourth conjecture stated by Mikhail Kurkov in the Formula section of OEIS A396981.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "72eec17daeb3d047791323743c866b8860390193baff72515b786af70c5ca43a",
+  "repository": "lean4human/L4H-20261211-235803-7637-KurkovA396981TriangularOffsetDiagonalSum",
+  "reviewer_operation": "site-review-vLMmeWl5Tf8UsjkYCWIVahwPIOIYRhTFL4PUrSGxr5c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the separately labelled fourth conjecture in the Formula section and the array definition in the heading of the saved OEIS A396981 entry. Both auxiliary sequences, both boundary conditions, the positive-index recurrence, the array existence requirement and the complete equality with its three unrestricted natural parameters are accounted for. I also checked the attribution to Mikhail Kurkov against the author and contributor lines and the proof scope against the fixed Blueprint and Lean declaration for the first conjecture.",
+  "source_digest": "b5414070164e82cb57defc4a5632f2a504cf4465e63ddc78a4bd81a60284de7a",
+  "target_id": "proposition"
+}

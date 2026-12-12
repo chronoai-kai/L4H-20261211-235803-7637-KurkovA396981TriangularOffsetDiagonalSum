@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write \\(T_t=\\frac{t(t+1)}{2}\\) for the triangular number at index \\(t\\ge 0\\) in OEIS A000217.",
+      "id": "triangular-numbers",
+      "lean_fragment": "  let triangular : ℕ → ℕ := fun t => t * (t + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer \\(q\\ge 1\\), write \\(f(q)=\\left\\lfloor \\sqrt{2q}+\\tfrac{1}{2}\\right\\rfloor\\) for the term at index \\(q\\) of OEIS A002024.",
+      "id": "block-index",
+      "lean_fragment": "  let block : ℕ → ℕ := fun q => (Nat.sqrt (8 * q) + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(A\\) be the array of nonnegative integers indexed by nonnegative integers \\(n,k\\). Set \\(A(0,k)=1\\) for every \\(k\\ge 0\\)",
+      "id": "row-zero",
+      "lean_fragment": "  let isArray : (ℕ → ℕ → ℕ) → Prop := fun A =>\n    (∀ k : ℕ, A 0 k = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\(A(n,0)=0\\) for every \\(n\\ge 1\\).",
+      "id": "column-zero",
+      "lean_fragment": "    (∀ n : ℕ, 0 < n → A n 0 = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For \\(n,k\\ge 1\\), define the entries by\n$$\nA(n,k)=A\\bigl(n,k-f(k)\\bigr)+\\bigl(n+f(k)-1\\bigr)A(n-1,k).\n$$",
+      "id": "positive-recurrence",
+      "lean_fragment": "    (∀ n k : ℕ, 0 < n → 0 < k →\n      A n k = A n (k - block k) + (n + block k - 1) * A (n - 1) k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(A\\) be the array of nonnegative integers indexed by nonnegative integers \\(n,k\\).",
+      "id": "array-existence",
+      "lean_fragment": "  (∃ A : ℕ → ℕ → ℕ, isArray A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the array \\(A\\) satisfies the following identity for every triple of nonnegative integers \\(n,k,m\\). The sum includes both endpoints.\n\n$$\n\\sum_{j=0}^{n} A\\bigl(n-j,\\, k+T_{k+m+j}\\bigr)\n= A\\bigl(n,\\, T_{k+m+1}-m\\bigr).\n$$",
+      "id": "inclusive-diagonal-sum",
+      "lean_fragment": "    ∀ A : ℕ → ℕ → ℕ, isArray A →\n      ∀ n k m : ℕ,\n        Finset.sum (Finset.range (n + 1))\n          (fun j => A (n - j) (k + triangular (k + m + j))) =\n        A n (triangular (k + m + 1) - m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-42d77ba6137b3a89bee21ca834e54894902dc193",
+  "reading": {
+    "en": {
+      "contribution": "The target records the full fourth conjecture for every nonnegative starting row and both independent nonnegative shift parameters. It also requires an array satisfying the stated recurrence and boundary values to exist.",
+      "credit": "Mikhail Kurkov proposed the fourth conjecture in the entry published by the OEIS Foundation. The entry supplies the array definition and identifies the two auxiliary sequences.",
+      "motivation": "The array is built by a recurrence that moves left within a row or up one row. Kurkov asks whether summing entries along a diagonal with triangular column offsets always gives a single entry in the starting row.",
+      "statement": "Prove that the array \\(A\\) satisfies the following identity for every triple of nonnegative integers \\(n,k,m\\). The sum includes both endpoints.\n\n$$\n\\sum_{j=0}^{n} A\\bigl(n-j,\\, k+T_{k+m+j}\\bigr)\n= A\\bigl(n,\\, T_{k+m+1}-m\\bigr).\n$$",
+      "title": "Kurkov’s fourth conjecture on diagonal sums with triangular offsets in OEIS A396981"
+    },
+    "zh": {
+      "contribution": "冻结目标收录完整的第四猜想，覆盖所有非负起始行和两个独立的非负偏移参数。目标同时要求存在满足给定边界值与递推式的数组。",
+      "credit": "第四猜想由米哈伊尔·库尔科夫在整数数列在线百科全书条目中提出，由 OEIS 基金会发布。数组定义和两个辅助数列均可追溯到该条目。",
+      "motivation": "数组的递推在同一行向左取项，或在同一列向上一行取项。库尔科夫问，沿行递减、列按三角数偏移取出的各项之和，是否总等于起始行的某一项。",
+      "statement": "证明对任意非负整数 \\(n,k,m\\)，数组 \\(A\\) 满足下式。求和包含起点和终点。\n\n$$\n\\sum_{j=0}^{n} A\\bigl(n-j,\\, k+T_{k+m+j}\\bigr)\n= A\\bigl(n,\\, T_{k+m+1}-m\\bigr).\n$$",
+      "title": "库尔科夫关于 OEIS A396981 中三角数偏移对角和的第四猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-235803-7637-KurkovA396981TriangularOffsetDiagonalSum",
+  "review_scope": {
+    "boundary_cases": "Row zero sets the corner to one. Column zero is zero in positive rows. The sum includes both ends and allows a zero value for either shift.",
+    "correspondence": {
+      "conclusion": "The inclusive diagonal sum with triangular column offsets equals the entry in the starting row at the specified triangular column less the second shift.",
+      "correspondence": "The frozen target combines the existence of an array obeying the defining rules with the asserted equality for every such array and every natural triple.",
+      "definitions": "The entry specifies the two boundary rules and the positive-index recurrence. Its linked sequences give triangular numbers and the rounded square-root block index.",
+      "hypotheses": "The array takes natural values and has natural row and column indices. The recurrence is imposed when the row and column are both positive.",
+      "reviewer": "site-review-vLMmeWl5Tf8UsjkYCWIVahwPIOIYRhTFL4PUrSGxr5c",
+      "scope": "The fourth conjecture is a separately numbered original question by Mikhail Kurkov. The registered factorial-weighted result covers Conjecture One.",
+      "source_statement": "The fourth labelled conjecture in the Formula section of Mikhail Kurkov’s OEIS entry gives the full equality for all three nonnegative indices."
+    },
+    "dependencies": "The array laws use the block index from OEIS A002024. The target equality uses the triangular numbers from OEIS A000217. The Lean file imports Mathlib.",
+    "domains": "The row, both shifts, all array indices and all array values are natural numbers. The sum index runs through the starting row index inclusive.",
+    "nonvacuity": "The target explicitly requires a lawful array. Recursion on the sum of the indices defines it, since each recursive call lowers a positive index.",
+    "preparer": "site-publication-42d77ba6137b3a89bee21ca834e54894902dc193",
+    "reviewer": "site-review-vLMmeWl5Tf8UsjkYCWIVahwPIOIYRhTFL4PUrSGxr5c",
+    "source_sha256": "b5414070164e82cb57defc4a5632f2a504cf4465e63ddc78a4bd81a60284de7a",
+    "target_digest": "b7c031aa8b8d82050762c553740bfc840401c2548ac2bffffb8fe429e935187e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mikhail Kurkov"
+    ],
+    "locator": "OEIS entry A396981, Conjecture Four in the Formula section, with the array definition in the entry heading.",
+    "path": "README.md",
+    "prior_credit": "Mikhail Kurkov proposed the conjecture in the entry published by The OEIS Foundation.",
+    "revision": "42d77ba6137b3a89bee21ca834e54894902dc193",
+    "sha256": "b5414070164e82cb57defc4a5632f2a504cf4465e63ddc78a4bd81a60284de7a"
+  },
+  "source_digest": "b5414070164e82cb57defc4a5632f2a504cf4465e63ddc78a4bd81a60284de7a",
+  "sources": {
+    "README.md": {
+      "sha256": "b5414070164e82cb57defc4a5632f2a504cf4465e63ddc78a4bd81a60284de7a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let triangular : ℕ → ℕ := fun t => t * (t + 1) / 2\n  let block : ℕ → ℕ := fun q => (Nat.sqrt (8 * q) + 1) / 2\n  let isArray : (ℕ → ℕ → ℕ) → Prop := fun A =>\n    (∀ k : ℕ, A 0 k = 1) ∧\n    (∀ n : ℕ, 0 < n → A n 0 = 0) ∧\n    (∀ n k : ℕ, 0 < n → 0 < k →\n      A n k = A n (k - block k) + (n + block k - 1) * A (n - 1) k)\n  (∃ A : ℕ → ℕ → ℕ, isArray A) ∧\n    ∀ A : ℕ → ℕ → ℕ, isArray A →\n      ∀ n k m : ℕ,\n        Finset.sum (Finset.range (n + 1))\n          (fun j => A (n - j) (k + triangular (k + m + j))) =\n        A n (triangular (k + m + 1) - m)\n",
+    "state": "preparing",
+    "target_digest": "b7c031aa8b8d82050762c553740bfc840401c2548ac2bffffb8fe429e935187e"
+  },
+  "target_id": "proposition"
+}

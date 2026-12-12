@@ -24,6 +24,30 @@
           "value": "猜想将按三角数偏移取出的数组项之和表示为起始行中的单个数组项。两个偏移参数各自遍历所有非负整数。"
         }
       },
+      "review": {
+        "boundary_cases": "Row zero sets the corner to one. Column zero is zero in positive rows. The sum includes both ends and allows a zero value for either shift.",
+        "correspondence": {
+          "conclusion": "The inclusive diagonal sum with triangular column offsets equals the entry in the starting row at the specified triangular column less the second shift.",
+          "correspondence": "The frozen target combines the existence of an array obeying the defining rules with the asserted equality for every such array and every natural triple.",
+          "definitions": "The entry specifies the two boundary rules and the positive-index recurrence. Its linked sequences give triangular numbers and the rounded square-root block index.",
+          "hypotheses": "The array takes natural values and has natural row and column indices. The recurrence is imposed when the row and column are both positive.",
+          "reviewer": "site-review-vLMmeWl5Tf8UsjkYCWIVahwPIOIYRhTFL4PUrSGxr5c",
+          "scope": "The fourth conjecture is a separately numbered original question by Mikhail Kurkov. The registered factorial-weighted result covers Conjecture One.",
+          "source_statement": "The fourth labelled conjecture in the Formula section of Mikhail Kurkov’s OEIS entry gives the full equality for all three nonnegative indices."
+        },
+        "dependencies": "The array laws use the block index from OEIS A002024. The target equality uses the triangular numbers from OEIS A000217. The Lean file imports Mathlib.",
+        "domains": "The row, both shifts, all array indices and all array values are natural numbers. The sum index runs through the starting row index inclusive.",
+        "evidence": {
+          "audit_sha256": "e81d79778808a02e387720847e73f9c868a09820eae5e93f3a857695703cf8c4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "72eec17daeb3d047791323743c866b8860390193baff72515b786af70c5ca43a"
+        },
+        "nonvacuity": "The target explicitly requires a lawful array. Recursion on the sum of the indices defines it, since each recursive call lowers a positive index.",
+        "preparer": "site-publication-42d77ba6137b3a89bee21ca834e54894902dc193",
+        "reviewer": "site-review-vLMmeWl5Tf8UsjkYCWIVahwPIOIYRhTFL4PUrSGxr5c",
+        "source_sha256": "b5414070164e82cb57defc4a5632f2a504cf4465e63ddc78a4bd81a60284de7a",
+        "target_digest": "b7c031aa8b8d82050762c553740bfc840401c2548ac2bffffb8fe429e935187e"
+      },
       "source": {
         "authors": [
           "Mikhail Kurkov"
@@ -34,7 +58,7 @@
         "revision": "42d77ba6137b3a89bee21ca834e54894902dc193",
         "sha256": "b5414070164e82cb57defc4a5632f2a504cf4465e63ddc78a4bd81a60284de7a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b7c031aa8b8d82050762c553740bfc840401c2548ac2bffffb8fe429e935187e"
     }
   }

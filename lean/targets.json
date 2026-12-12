@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-235803-7637-KurkovA396981TriangularOffsetDiagonalSum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that the array \\(A\\) satisfies the following identity for every triple of nonnegative integers \\(n,k,m\\). The sum includes both endpoints.\n\n$$\n\\sum_{j=0}^{n} A\\bigl(n-j,\\, k+T_{k+m+j}\\bigr)\n= A\\bigl(n,\\, T_{k+m+1}-m\\bigr).\n$$",
+          "title": "Kurkov’s fourth conjecture on diagonal sums with triangular offsets in OEIS A396981",
+          "value": "The conjecture sums entries at triangular offsets and expresses the result as a single entry in the starting row. Its two shift parameters range independently over all nonnegative integers."
+        },
+        "zh": {
+          "statement": "证明对任意非负整数 \\(n,k,m\\)，数组 \\(A\\) 满足下式。求和包含起点和终点。\n\n$$\n\\sum_{j=0}^{n} A\\bigl(n-j,\\, k+T_{k+m+j}\\bigr)\n= A\\bigl(n,\\, T_{k+m+1}-m\\bigr).\n$$",
+          "title": "库尔科夫关于 OEIS A396981 中三角数偏移对角和的第四猜想",
+          "value": "猜想将按三角数偏移取出的数组项之和表示为起始行中的单个数组项。两个偏移参数各自遍历所有非负整数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mikhail Kurkov"
+        ],
+        "locator": "OEIS entry A396981, Conjecture Four in the Formula section, with the array definition in the entry heading.",
+        "path": "README.md",
+        "prior_credit": "Mikhail Kurkov proposed the conjecture in the entry published by The OEIS Foundation.",
+        "revision": "42d77ba6137b3a89bee21ca834e54894902dc193",
+        "sha256": "b5414070164e82cb57defc4a5632f2a504cf4465e63ddc78a4bd81a60284de7a"
+      },
+      "state": "preparing",
+      "target_digest": "b7c031aa8b8d82050762c553740bfc840401c2548ac2bffffb8fe429e935187e"
+    }
+  }
 }
